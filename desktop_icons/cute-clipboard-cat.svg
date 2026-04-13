@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" rx="100" fill="#E0F4FF"/>
+  <!-- Ears -->
+  <polygon points="150,160 120,60 210,140" fill="#FFFFFF"/>
+  <polygon points="145,145 130,85 190,135" fill="#FFC8DD"/>
+  <polygon points="362,160 392,60 302,140" fill="#FFFFFF"/>
+  <polygon points="367,145 382,85 322,135" fill="#FFC8DD"/>
+  <!-- Clipboard body -->
+  <rect x="120" y="140" width="272" height="310" rx="40" fill="#FFFFFF"/>
+  <!-- Clip / Hair tuft -->
+  <rect x="200" y="120" width="112" height="40" rx="20" fill="#A2D2FF"/>
+  <!-- Cat eyes -->
+  <path d="M 180 260 Q 200 240 220 260" fill="none" stroke="#4A4E69" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 292 260 Q 312 240 332 260" fill="none" stroke="#4A4E69" stroke-width="12" stroke-linecap="round"/>
+  <!-- Cat nose / mouth -->
+  <path d="M 256 280 L 246 290 Q 256 300 266 290 Z" fill="#FFC8DD"/>
+  <path d="M 246 290 Q 236 305 226 295 M 266 290 Q 276 305 286 295" fill="none" stroke="#4A4E69" stroke-width="8" stroke-linecap="round"/>
+  <!-- Whiskers -->
+  <line x1="130" y1="270" x2="170" y2="280" stroke="#4A4E69" stroke-width="6" stroke-linecap="round"/>
+  <line x1="130" y1="290" x2="170" y2="290" stroke="#4A4E69" stroke-width="6" stroke-linecap="round"/>
+  <line x1="382" y1="270" x2="342" y2="280" stroke="#4A4E69" stroke-width="6" stroke-linecap="round"/>
+  <line x1="382" y1="290" x2="342" y2="290" stroke="#4A4E69" stroke-width="6" stroke-linecap="round"/>
+</svg>

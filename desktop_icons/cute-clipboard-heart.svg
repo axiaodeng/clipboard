@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" rx="100" fill="#FFF3B0"/>
+  <!-- Clipboard body -->
+  <rect x="130" y="150" width="252" height="290" rx="25" fill="#FFFFFF"/>
+  <!-- Clip -->
+  <rect x="210" y="110" width="92" height="70" rx="25" fill="#FFD6A5"/>
+  <circle cx="256" cy="145" r="12" fill="#FFF3B0"/>
+  <!-- Lines -->
+  <line x1="180" y1="260" x2="332" y2="260" stroke="#E0E0E0" stroke-width="16" stroke-linecap="round"/>
+  <line x1="180" y1="320" x2="332" y2="320" stroke="#E0E0E0" stroke-width="16" stroke-linecap="round"/>
+  <line x1="180" y1="380" x2="240" y2="380" stroke="#E0E0E0" stroke-width="16" stroke-linecap="round"/>
+  <!-- Heart -->
+  <path d="M 310 370 C 310 370 335 350 350 370 C 365 390 310 420 310 420 C 310 420 255 390 270 370 C 285 350 310 370 310 370 Z" fill="#FFAACC"/>
+</svg>
