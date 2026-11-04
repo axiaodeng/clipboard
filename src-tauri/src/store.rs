@@ -7,11 +7,27 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ClipAction {
+  Text,
+  Edge,
+  Chrome,
+}
+
+impl Default for ClipAction {
+  fn default() -> Self {
+    Self::Text
+  }
+}
+
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Clip {
   id: String,
   content: String,
+  #[serde(default)]
+  action: ClipAction,
   copy_count: u64,
   created_at: DateTime<Utc>,
   updated_at: DateTime<Utc>,
@@ -64,11 +80,12 @@ impl ClipStore {
     items
   }
 
-  pub fn create_clip(&mut self, content: String) -> Result<(), String> {
+  pub fn create_clip(&mut self, content: String, action: ClipAction) -> Result<(), String> {
     let now = Utc::now();
     self.items.push(Clip {
       id: Uuid::new_v4().to_string(),
       content,
+      action,
       copy_count: 0,
       created_at: now,
       updated_at: now,
@@ -76,15 +93,15 @@ impl ClipStore {
     self.persist()
   }
 
-  pub fn find_content(&self, id: &str) -> Option<String> {
+  pub fn find_clip(&self, id: &str) -> Option<(String, ClipAction)> {
     self
       .items
       .iter()
       .find(|item| item.id == id)
-      .map(|item| item.content.clone())
+      .map(|item| (item.content.clone(), item.action))
   }
 
-  pub fn mark_copied(&mut self, id: &str) -> Result<(), String> {
+  pub fn mark_used(&mut self, id: &str) -> Result<(), String> {
     let clip = self
       .items
       .iter_mut()

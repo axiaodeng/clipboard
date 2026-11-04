@@ -37,6 +37,11 @@ button {
   cursor: pointer;
 }
 
+button:focus-visible {
+  outline: 2px solid #2684ff;
+  outline-offset: 2px;
+}
+
 .panel-shell {
   min-height: 100vh;
   padding: 12px;
@@ -199,6 +204,69 @@ button {
   font-family: "Cascadia Code", "JetBrains Mono", monospace;
 }
 
+.action-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #e0e0e0;
+  padding: 10px 12px 10px 16px;
+}
+
+.action-picker-label {
+  flex: 0 0 auto;
+  color: #777;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.action-options {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #666;
+  padding: 4px 7px;
+  font-size: 11px;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.action-option img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.action-option span {
+  display: none;
+}
+
+.action-option:hover {
+  background: #f0f0f0;
+  color: #222;
+}
+
+.action-option.selected {
+  border-color: #222;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.action-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .composer-footer {
   display: flex;
   align-items: center;
@@ -213,6 +281,22 @@ button {
   .composer-footer {
     border-color: #333;
     color: #666;
+  }
+
+  .action-picker {
+    border-color: #333;
+  }
+
+  .action-option:hover {
+    background: #303030;
+    color: #fff;
+  }
+
+  .action-option.selected {
+    border-color: #777;
+    background: #2d2d2d;
+    color: #fff;
+    box-shadow: none;
   }
 }
 
@@ -258,6 +342,11 @@ button {
   background: #fafafa;
 }
 
+.clip-item.selected {
+  border-color: #2684ff;
+  background: #f7fbff;
+}
+
 @media (prefers-color-scheme: dark) {
   .clip-item {
     background: #242424;
@@ -266,6 +355,10 @@ button {
   .clip-item:hover {
     border-color: #666;
     background: #2a2a2a;
+  }
+  .clip-item.selected {
+    border-color: #5aa2ff;
+    background: #202b38;
   }
 }
 
@@ -284,10 +377,19 @@ button {
 }
 
 .clip-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border-radius: 4px;
   background: #f0f0f0;
   padding: 4px 8px;
   font-weight: 500;
+}
+
+.clip-count img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }
 
 @media (prefers-color-scheme: dark) {

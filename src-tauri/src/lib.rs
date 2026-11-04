@@ -4,14 +4,16 @@ mod window;
 
 use std::sync::Mutex;
 
-use tauri::menu::{MenuBuilder, MenuItemBuilder};
+use tauri::menu::{CheckMenuItemBuilder, MenuBuilder, MenuItemBuilder};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager, WindowEvent};
+use tauri_plugin_autostart::ManagerExt;
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
 use crate::store::AppState;
 
 const OPEN_MENU_ID: &str = "open";
+const AUTOSTART_MENU_ID: &str = "autostart";
 const QUIT_MENU_ID: &str = "quit";
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -27,6 +29,10 @@ pub fn run() {
         })
         .build(),
     )
+    .plugin(tauri_plugin_autostart::init(
+      tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+      None,
+    ))
     .plugin(tauri_plugin_clipboard_manager::init())
     .manage(AppState {
       store: Mutex::new(store::ClipStore::new()),
@@ -35,7 +41,7 @@ pub fn run() {
     .invoke_handler(tauri::generate_handler![
       commands::list_clips,
       commands::create_clip,
-      commands::copy_clip,
+      commands::use_clip,
       commands::hide_panel
     ])
     .setup(|app| {
@@ -60,15 +66,28 @@ pub fn run() {
 fn build_tray(app: &mut tauri::App) -> tauri::Result<()> {
   let open = MenuItemBuilder::with_id(OPEN_MENU_ID, "打开面板").build(app)?;
   let quit = MenuItemBuilder::with_id(QUIT_MENU_ID, "退出").build(app)?;
-  let menu = MenuBuilder::new(app).items(&[&open, &quit]).build()?;
+  let autostart = CheckMenuItemBuilder::with_id(AUTOSTART_MENU_ID, "开机自启")
+    .checked(app.autolaunch().is_enabled().unwrap_or(false))
+    .build(app)?;
+  let menu = MenuBuilder::new(app).items(&[&open, &autostart, &quit]).build()?;
+  let autostart_item = autostart.clone();
 
   let mut tray = TrayIconBuilder::new()
     .tooltip("Dev Clipboard")
     .menu(&menu)
     .show_menu_on_left_click(false)
-    .on_menu_event(|app, event| match event.id.as_ref() {
+    .on_menu_event(move |app, event| match event.id.as_ref() {
       OPEN_MENU_ID => {
         let _ = window::show_panel(app);
+      }
+      AUTOSTART_MENU_ID => {
+        let manager = app.autolaunch();
+        let enabled = manager.is_enabled().unwrap_or(false);
+        let result = if enabled { manager.disable() } else { manager.enable() };
+        if let Err(error) = result {
+          log::error!("切换开机自启失败：{error}");
+        }
+        let _ = autostart_item.set_checked(manager.is_enabled().unwrap_or(false));
       }
       QUIT_MENU_ID => {
         app.exit(0);
@@ -99,10 +118,10 @@ fn build_tray(app: &mut tauri::App) -> tauri::Result<()> {
 
 fn register_shortcut(app: &AppHandle) {
   let state = app.state::<AppState>();
-  let shortcut = Shortcut::new(Some(Modifiers::CONTROL), Code::KeyL);
+  let shortcut = Shortcut::new(Some(Modifiers::CONTROL), Code::KeyM);
 
   if let Err(error) = app.global_shortcut().register(shortcut) {
-    let message = format!("全局快捷键 Ctrl + L 注册失败：{error}");
+    let message = format!("全局快捷键 Ctrl + M 注册失败：{error}");
     state.set_warning(Some(message.clone()));
     let _ = app.emit("shortcut-warning", message);
   }
